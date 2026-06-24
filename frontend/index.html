@@ -28,7 +28,7 @@ async function sendData() {
       .split(",")
       .map(x => x.trim());
 
-    const res = await fetch("http://localhost:3000/bfhl", {
+    const res = await fetch("https://bajajassignment-yz57.vercel.app/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
