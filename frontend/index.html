@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL Challenge</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>🚀 BFHL Dashboard</h2>
+
+  <textarea id="input">
+A->B, A->C, B->D, X->Y, Y->X, A->B
+  </textarea>
+
+  <button onclick="sendData()">Submit</button>
+
+  <div id="output"></div>
+
+</div>
+
+<script>
+async function sendData() {
+  try {
+    const data = document.getElementById("input").value
+      .split(",")
+      .map(x => x.trim());
+
+    const res = await fetch("http://localhost:3000/bfhl", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ data })
+    });
+
+    const result = await res.json();
+
+    renderUI(result);
+
+  } catch (err) {
+    document.getElementById("output").innerHTML =
+      "<p style='color:red'>❌ Server error or invalid input</p>";
+  }
+}
+
+function renderUI(data) {
+  let html = "";
+
+  html += `<h3>👤 User Info</h3>`;
+  html += `<p>User ID: ${data.user_id}</p>`;
+  html += `<p>Email: ${data.email_id}</p>`;
+  html += `<p>Roll: ${data.college_roll_number}</p>`;
+
+  html += `<h3>🌳 Hierarchies</h3>`;
+
+  data.hierarchies.forEach(h => {
+    html += `<div class="card">`;
+    html += `<p><b>Root:</b> ${h.root}</p>`;
+
+    if (h.has_cycle) {
+      html += `<p class="cycle">⚠️ Cycle Detected</p>`;
+    } else {
+      html += `<pre>${JSON.stringify(h.tree, null, 2)}</pre>`;
+      html += `<p>Depth: ${h.depth}</p>`;
+    }
+
+    html += `</div>`;
+  });
+
+  html += `<h3>❌ Invalid Entries</h3>`;
+  html += `<p>${data.invalid_entries.join(", ") || "None"}</p>`;
+
+  html += `<h3>🔁 Duplicate Edges</h3>`;
+  html += `<p>${data.duplicate_edges.join(", ") || "None"}</p>`;
+
+  html += `<h3>📊 Summary</h3>`;
+  html += `
+    <p>Total Trees: ${data.summary.total_trees}</p>
+    <p>Total Cycles: ${data.summary.total_cycles}</p>
+    <p>Largest Root: ${data.summary.largest_tree_root}</p>
+  `;
+
+  document.getElementById("output").innerHTML = html;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 650px;
+  margin-top: 30px;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background: #1e293b;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  background: #38bdf8;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card {
+  background: #1e293b;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+.cycle {
+  color: red;
+  font-weight: bold;
+}
